@@ -1,48 +1,97 @@
 # Qwynn Marcelle
 
-I build **repository intelligence for coding agents**.
+I build the infrastructure between AI agents and production software — MCP and tool
+surfaces, repository intelligence, agent coordination, and the delivery pipelines that
+put them in front of real users.
 
-I’m the founder of [Marcelle Labs](https://marcellelabs.io) and the creator of [Vreko](https://vreko.dev). Vreko turns repository structure, history, and constraints into durable, machine-readable evidence that helps agents make better engineering decisions.
+Most of my public work sits in three places rather than here. This page routes you to
+them.
 
-The open substrate beneath that work is **[workspace.json](https://workspacejson.dev)**—a portable specification for describing what agents need to understand about a codebase without repeatedly rediscovering it.
+## Inspect my work
 
-## What I’m building
+**[Prove It Resume](https://github.com/qmarcelle/prove-it-resume)** — a technical
+evidence surface built so an evaluator can check claims instead of believing them.
+Every claim carries a stated boundary; every proof links to the artifact behind it.
+Six CI gates, including axe-core accessibility, run on every pull request.
 
-- **[Vreko CLI](https://github.com/vreko-dev/vreko-cli)**  
-  Local-first repository intelligence and agent-facing development workflows.
+## Product
 
-- **[agents-audit](https://github.com/workspace-json/agents-audit)**  
-  The reference producer, validator, and CLI for `workspace.json`.
+**[Vreko](https://vreko.dev)** — codebase and session intelligence for AI-assisted
+development. The core application is proprietary. The interfaces are public:
 
-- **[Codex MCP](https://github.com/workspace-json/codex-mcp)**  
-  Deterministic repository evidence and change-scope safeguards for Codex.
+| Surface | Repository |
+| --- | --- |
+| CLI (`@vreko/cli`) | [`vreko-dev/vreko-cli`](https://github.com/vreko-dev/vreko-cli) |
+| MCP server (`vreko-mcp-server`) | [`vreko-dev/mcp-server`](https://github.com/vreko-dev/mcp-server) |
+| VS Code extension | [`vreko-dev/vscode`](https://github.com/vreko-dev/vscode) |
 
-- **[SOPR MCP](https://github.com/vreko-dev/sopr-mcp)**  
-  Research and tooling for reducing agent tool-selection overhead through structured routing.
+Organization: [`vreko-dev`](https://github.com/vreko-dev)
 
-## Current focus
+## Open standard
 
-- Machine-readable repository context
-- MCP servers and agent interoperability
-- Evidence-driven change safeguards
-- Repository history and co-change intelligence
-- Agent memory, routing, and context efficiency
-- TypeScript, Node.js, Next.js, VS Code, and GitHub Actions
+**[workspace.json](https://workspacejson.dev)** — an Apache-2.0 open standard for
+committed repository intelligence, centred on the daemon-free `.agents/workspace.json`
+artifact. I steward it.
+
+It is an independent standard. It is not a Vreko feature and not a Marcelle Labs
+product.
+
+| Repository | Owns |
+| --- | --- |
+| [`workspacejson/standard`](https://github.com/workspacejson/standard) | Specification, JSON Schema, deterministic reference behaviour, governance |
+| [`workspacejson/cli`](https://github.com/workspacejson/cli) | Neutral producer (`@workspacejson/cli`) |
+| [`workspacejson/integrations`](https://github.com/workspacejson/integrations) | MCP, Codex, CI and other host-side consumers |
+
+Organization: [`workspacejson`](https://github.com/workspacejson) ·
+Documentation: [workspacejson.dev](https://workspacejson.dev)
+
+## Applied engineering
+
+**[Marcelle Labs](https://marcellelabs.io)** — where the complete systems live:
+architecture through implementation, evaluation, deployment and verification.
+
+- **[Interlock](https://github.com/Marcelle-Labs/interlock)** — evidence-bound
+  coordination before shared-state mutation. A controlled counterfactual with a frozen
+  evidence packet, an independent verifier, and a recorded Google Cloud traversal.
+- **[Never Ask Twice](https://github.com/Marcelle-Labs/never-ask-twice)** — an
+  enterprise support memory agent with a deterministic memory ON/OFF ablation, an MCP
+  surface, and a live Qwen-backed deployment.
+
+Organization: [`Marcelle-Labs`](https://github.com/Marcelle-Labs)
 
 ## Open-source approach
 
-I favor small, compatibility-first contributions that solve a maintainer’s existing problem before proposing a broader integration.
+I prefer small, compatibility-first contributions that solve a maintainer's existing
+problem before proposing a broader integration.
 
-A recent example: my additive `workspace.json` compatibility change for [Buildomator](https://github.com/buildomator/buildomator/pull/15) shipped in v3.4.6 with the original authorship and regression coverage preserved.
+A recent example: an additive `workspace.json` lookup change for
+[Buildomator](https://github.com/buildomator/buildomator/pull/15). It shipped in v3.4.6
+as [`41459a5`](https://github.com/buildomator/buildomator/commit/41459a577c9f5e597d93138321ed43db95a3003e),
+cherry-picked with authorship preserved and guarded by a regression test — the
+maintainer's
+[confirmation](https://github.com/buildomator/buildomator/pull/15#issuecomment-4675244365)
+is on the pull request.
 
-I’m currently exploring reporter and adapter boundaries where established analysis tools can produce portable repository evidence without taking a dependency on the full `workspace.json` ecosystem.
+## Research in progress
+
+No peer-reviewed publication or preprint yet. What exists publicly:
+
+- **Decision-time repository evidence** — which repository-derived signals, available
+  at the moment an agent decides, causally change its plan. Bounded evidence in
+  [Interlock](https://github.com/Marcelle-Labs/interlock) and in the
+  [Tally case study](https://www.workspacejson.dev/showcase/tally).
+- **Tool-selection and routing overhead** —
+  [`vreko-dev/sopr-mcp`](https://github.com/vreko-dev/sopr-mcp) documents the
+  Service-Oriented Protocol Router pattern as a versioned artifact.
 
 ## Working thesis
 
-> Agents should not have to rediscover the same repository facts every session—and safety-critical decisions should be grounded in inspectable evidence, not prompt folklore.
+> Agents should not have to rediscover the same repository facts every session, and
+> safety-critical decisions should be grounded in inspectable evidence rather than
+> prompt folklore.
 
 ## Connect
 
-- [Vreko](https://vreko.dev)
-- [workspace.json](https://workspacejson.dev)
-- [Marcelle Labs](https://marcellelabs.io)
+- [vreko.dev](https://vreko.dev)
+- [workspacejson.dev](https://workspacejson.dev)
+- [marcellelabs.io](https://marcellelabs.io)
