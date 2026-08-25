@@ -9,7 +9,7 @@ them.
 
 ## Inspect my work
 
-**[Prove It Resume](https://github.com/qmarcelle/prove-it-resume)** — a technical
+**[Prove It Resume](https://qwynn.marcellelabs.io)** — a technical
 evidence surface built so an evaluator can check claims instead of believing them.
 Every claim carries a stated boundary; every proof links to the artifact behind it.
 Six CI gates, including axe-core accessibility, run on every pull request.
